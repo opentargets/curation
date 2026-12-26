@@ -13,6 +13,16 @@ This `.tsv` file contains list of GWAS Catalog study identifiers that have harmo
 - **qualityControl** - annotation on issues that prevent the study from ingestion (eg. `failing summary statistics QC`).
 - **isCurated** - boolean flag indicating if the study went through curation.
 
+### Multiple analysis flags
+
+In the TSV `analysisFlag` cell, separate flags with a pipe (`|`) without surrounding spaces.
+For example, `GxE|Case-case study` becomes two entries in `analysisFlags`.
+Writing `GxE, Case-case study` produces one entry and the exact check for
+`Case-case study` misses it ([#4783](https://github.com/opentargets/issues/issues/4783)).
+
+Check the spelling of each entry before export. For example, use
+`Metabolite|wgsGWAS` for those two flags and `Multivariate analysis` for that single flag.
+
 
 ## Superseded studies
 
